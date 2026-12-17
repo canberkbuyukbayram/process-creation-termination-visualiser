@@ -1,0 +1,117 @@
+# Test output
+# Command: python3.12 -m unittest discover tests -v
+# Date: 2026-11-23, after merging main 3ac2da1 (manual trace, [T-invalid]), Python 3.12.3
+
+test_add_allowed_again_after_reset (test_integration.TestEditingWhileRunning.test_add_allowed_again_after_reset)
+After reset() the data is unlocked and the same add succeeds. ... ok
+test_add_during_simulation_raises (test_integration.TestEditingWhileRunning.test_add_during_simulation_raises)
+Adding a process after step() raises SimulationRunningError and changes nothing. ... ok
+test_import_unseen_records_and_run (test_integration.TestFullFlow.test_import_unseen_records_and_run)
+Importing unseen_practice.csv adds 5 records and mailer (PID 27) becomes fork_failed. ... ok
+test_load_add_run_analyze_export (test_integration.TestFullFlow.test_load_add_run_analyze_export)
+The whole flow works end to end and every step's output is consistent. ... ok
+test_timeline_matches_clock (test_integration.TestFullFlow.test_timeline_matches_clock)
+The UI reads one timeline cell per tick for every process and for the CPU. ... ok
+test_all_errors_derive_from_process_error (test_process_model.FunctionalTests.test_all_errors_derive_from_process_error)
+The UI can catch every model error with one except clause. ... ok
+test_f1_load_processes_csv (test_process_model.FunctionalTests.test_f1_load_processes_csv)
+F1: processes.csv loads 24 processes, all NotCreated, with the right tree. ... ok
+test_f1_processes_sorted_and_runtime_fields (test_process_model.FunctionalTests.test_f1_processes_sorted_and_runtime_fields)
+Loaded data is ordered by creation_time then PID and runtime fields start correctly. ... ok
+test_f2_add_accepts_text_and_blank_io (test_process_model.FunctionalTests.test_f2_add_accepts_text_and_blank_io)
+Form input as text with blank I/O fields is accepted and names are stripped. ... ok
+test_f2_add_valid_process (test_process_model.FunctionalTests.test_f2_add_valid_process)
+F2: a valid process is added with the right fields. ... ok
+test_f3_invalid_update_changes_nothing (test_process_model.FunctionalTests.test_f3_invalid_update_changes_nothing)
+A rejected update leaves the process unchanged. ... ok
+test_f3_update_burst_time (test_process_model.FunctionalTests.test_f3_update_burst_time)
+F3: burst_time changes, PID stays the same. ... ok
+test_f3_update_cannot_change_pid (test_process_model.FunctionalTests.test_f3_update_cannot_change_pid)
+The PID cannot be changed by update_process. ... ok
+test_f4_remove_process_with_children (test_process_model.FunctionalTests.test_f4_remove_process_with_children)
+F4: removing a parent re-parents its children to init. ... ok
+test_import_unseen_practice (test_process_model.FunctionalTests.test_import_unseen_practice)
+unseen_practice.csv imports into processes.csv and returns the new PIDs. ... ok
+test_locked_manager_rejects_edits (test_process_model.FunctionalTests.test_locked_manager_rejects_edits)
+While locked, add/update/remove/load/import raise SimulationRunningError. ... ok
+test_missing_pid_raises_not_found (test_process_model.FunctionalTests.test_missing_pid_raises_not_found)
+Unknown PIDs raise ProcessNotFoundError. ... ok
+test_next_pid (test_process_model.FunctionalTests.test_next_pid)
+next_pid returns max(pid) + 1. ... ok
+test_remove_init_is_protected (test_process_model.FunctionalTests.test_remove_init_is_protected)
+init cannot be removed. ... ok
+test_save_and_reload_round_trip (test_process_model.FunctionalTests.test_save_and_reload_round_trip)
+save_processes writes only CSV fields and the file loads back the same. ... ok
+test_all_errors_reported_with_line_numbers (test_process_model.InvalidInputTests.test_all_errors_reported_with_line_numbers)
+All problems in a file are reported at once, in line order, in 'Line N [Vx]' form. ... ok
+test_failed_load_keeps_old_data (test_process_model.InvalidInputTests.test_failed_load_keeps_old_data)
+A rejected load leaves the previously loaded data in place. ... ok
+test_header_order_does_not_matter (test_process_model.InvalidInputTests.test_header_order_does_not_matter)
+V1 accepts the seven columns in any order. ... ok
+test_i1_duplicate_pid_on_add (test_process_model.InvalidInputTests.test_i1_duplicate_pid_on_add)
+I1: adding an existing PID fails with V4 and adds nothing. ... ok
+test_i1_import_is_all_or_nothing (test_process_model.InvalidInputTests.test_i1_import_is_all_or_nothing)
+I1: an import file with one duplicate PID adds none of its records. ... ok
+test_i2_missing_parent (test_process_model.InvalidInputTests.test_i2_missing_parent)
+I2: a PPID that does not exist fails with V6. ... ok
+test_i3_bad_burst_time (test_process_model.InvalidInputTests.test_i3_bad_burst_time)
+I3: burst_time 0 and -3 fail with V8, 'abc' fails with V3. ... ok
+test_i4_io_start_not_before_burst_end (test_process_model.InvalidInputTests.test_i4_io_start_not_before_burst_end)
+I4: io_start >= burst_time fails with V10. ... ok
+test_invalid_files_fail_with_their_rule (test_process_model.InvalidInputTests.test_invalid_files_fail_with_their_rule)
+Every file in data/invalid/ is rejected with exactly its own rule code. ... ok
+test_io_rules_v9_v10 (test_process_model.InvalidInputTests.test_io_rules_v9_v10)
+V9: I/O fields come in pairs. V10: they stay in range. ... ok
+test_name_rules_v11 (test_process_model.InvalidInputTests.test_name_rules_v11)
+V11: names are at most MAX_NAME_LEN characters and contain no comma. ... ok
+test_parent_rules_v6_v7 (test_process_model.InvalidInputTests.test_parent_rules_v6_v7)
+V6: a process cannot be its own parent. V7: the child must be created after its parent. ... ok
+test_required_fields_v2 (test_process_model.InvalidInputTests.test_required_fields_v2)
+V2: required fields cannot be empty; only init may omit burst_time. ... ok
+test_root_rules_v5 (test_process_model.InvalidInputTests.test_root_rules_v5)
+V5: a file needs exactly one valid root, and import cannot add a second one. ... ok
+test_unknown_field_rejected (test_process_model.InvalidInputTests.test_unknown_field_rejected)
+Unknown keys in add/update data are rejected. ... ok
+test_wrong_value_count_is_v1 (test_process_model.InvalidInputTests.test_wrong_value_count_is_v1)
+A row with the wrong number of values fails with V1. ... ok
+test_per_process_has_times_and_reason (test_simulation.TestFormats.test_per_process_has_times_and_reason)
+per_process rows include creation, first run, termination and reason. ... ok
+test_timeline_per_pid (test_simulation.TestFormats.test_timeline_per_pid)
+timeline has one state per tick for every PID, '-' before creation. ... ok
+test_f5_fcfs_tie_smaller_pid_first (test_simulation.TestFunctional.test_f5_fcfs_tie_smaller_pid_first)
+F5: two processes created on the same tick run in PID order. ... ok
+test_f6_io_path (test_simulation.TestFunctional.test_f6_io_path)
+F6: bash goes through every state, including Waiting, on the right ticks. ... ok
+test_f7_parent_kill (test_simulation.TestFunctional.test_f7_parent_kill)
+F7: a killed parent's living child goes to init, a not-yet-created child fails to fork. ... ok
+test_f8_golden_trace (test_simulation.TestFunctional.test_f8_golden_trace)
+F8: trace_example.csv gives exactly the tables of decisions.md section 5. ... ok
+test_i5_new_to_running_is_rejected (test_simulation.TestInvalidInput.test_i5_new_to_running_is_rejected)
+I5: forcing New -> Running raises InvalidTransitionError and changes nothing. ... ok
+test_i6_init_is_protected (test_simulation.TestInvalidInput.test_i6_init_is_protected)
+I6: init can be neither killed nor removed. ... ok
+test_i7_empty_ready_queue_logs_idle (test_simulation.TestInvalidInput.test_i7_empty_ready_queue_logs_idle)
+I7: an empty Ready queue does not crash, it logs an IDLE event. ... ok
+test_default_limit_is_max_ticks (test_simulation.TestLimit.test_default_limit_is_max_ticks)
+run_simulation uses MAX_TICKS as its default limit. ... ok
+test_full_run_is_finished_without_limit (test_simulation.TestLimit.test_full_run_is_finished_without_limit)
+A complete run has finished True and no LIMIT event. ... ok
+test_max_ticks_logs_limit_and_not_finished (test_simulation.TestLimit.test_max_ticks_logs_limit_and_not_finished)
+Reaching max_ticks logs one LIMIT event and finished is False. ... ok
+test_export_log_writes_csv (test_simulation.TestUserActions.test_export_log_writes_csv)
+export_log writes a header and one row per event. ... ok
+test_kill_ready_process (test_simulation.TestUserActions.test_kill_ready_process)
+Killing a Ready process removes it from the Ready queue. ... ok
+test_kill_waiting_process (test_simulation.TestUserActions.test_kill_waiting_process)
+A killed Waiting process never returns to Ready, its child goes to init. ... ok
+test_ready_queue_capacity_delays_admission (test_simulation.TestUserActions.test_ready_queue_capacity_delays_admission)
+With capacity 1, login stays New one tick longer. ... ok
+test_request_io_moves_running_to_waiting (test_simulation.TestUserActions.test_request_io_moves_running_to_waiting)
+request_io sends the running process to Waiting and frees the CPU. ... ok
+test_reset_restores_start_state (test_simulation.TestUserActions.test_reset_restores_start_state)
+reset() goes back to tick 0 and a second run gives the same result. ... ok
+
+----------------------------------------------------------------------
+Ran 54 tests in 0.018s
+
+OK
